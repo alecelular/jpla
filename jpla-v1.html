@@ -243,7 +243,7 @@ body.touch-compact #bar a.cafe{font-size:11px;padding:2px 6px}
  <button id="prt">Imprimir 1:1</button>
  <button id="sv">Guardar</button><input id="fn" value="placa" style="display:none;width:110px" title="Nombre del archivo: Enter guarda, Esc cancela">
  <button id="ld" title="Abre un diseño (.jpla o .jarea guardado aquí, o .json antiguo, o archivos heredados de programas de DOS como .PLA / .PCB, o archivos Gerber + taladros .drl, sueltos o en .zip, eligiendo varios a la vez) y lo suma al actual en la posición del cursor">Abrir</button><button id="hb">Ayuda (F1)</button>
- <a id="cafe" class="cafe" href="https://cafecito.app/alecelular" target="_blank" rel="noopener" title="Apoyar JPLA: uso particular, como mínimo 1 cafecito · uso comercial, 10 cafecitos">☕ Cafecito</a>
+ <a id="cafe" class="cafe" href="https://cafecito.app/rsp148" target="_blank" rel="noopener" title="Apoyar JPLA: uso particular, como mínimo 1 cafecito · uso comercial, 10 cafecitos">☕ Cafecito</a>
  <input type="file" id="fi" multiple hidden>
  <input type="file" id="pfi" accept=".jpref,.json" hidden>
  </div>
@@ -2942,7 +2942,7 @@ const HELP=`<h2>JPLA v1 · Editor de Circuitos Impresos</h2>
 <li><b>Uso particular:</b> como mínimo <b>1 cafecito</b>.</li>
 <li><b>Uso comercial:</b> <b>10 cafecitos</b>.</li>
 </ul>
-<p><a class="cafe" href="https://cafecito.app/alecelular" target="_blank" rel="noopener">☕ Invitar un cafecito</a></p>
+<p><a class="cafe" href="https://cafecito.app/rsp148" target="_blank" rel="noopener">☕ Invitar un cafecito</a></p>
 <h3>Importar y exportar</h3><p><b>Abrir Gerber</b>: con el botón <b>Abrir</b> elegí a la vez los archivos de una placa (o un .zip): cobre (.gbl/.gtl o "B_Cu/F_Cu"), contorno, serigrafía superior y taladros .drl. Cada taladro pasa a ser una isla pasante con ese agujero; el resto de los flashes, islas SMD; los trazos, pistas; las zonas de cobre rellenas se aproximan con pistas finas y los pads ovalados/rectangulares con pistas gruesas. Un contorno rectangular ajusta el Margen. Al terminar, un informe indica qué se aproximó. Es exacto con los Gerber que exporta esta misma app.</p><p><b>Exportar a KiCad</b>: el botón <b>KiCad</b> (junto a Gerber) genera <code>placa.kicad_pcb</code>. Los pads con nombre "REF PIN" se agrupan en un componente REF; las redes se deducen de pistas y pads (los pasantes unen ambas caras); la antipista pasa a ser una zona de exclusión (keepout) de cobre, no un recorte. La separación (Sep.) se define en KiCad en Reglas de diseño.</p>
 
 
