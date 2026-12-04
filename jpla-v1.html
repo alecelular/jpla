@@ -1135,7 +1135,7 @@ const mkPad=(x,y,sq)=>{
  return p;
 };
 
-// ===== Tipografía de trazo para inscripciones en cobre (medida del ploteo de SmartWork) =====
+// ===== Tipografía de trazo para inscripciones en cobre =====
 // Grilla de 4 x 6 unidades (1 u = 0,3048 mm): letra de 1,22 x 1,83 mm, paso entre letras 2,54 mm.
 const FU=0.3048,FADV=2.54,FOFF=0.23;
 const OCT=[[1,0],[3,0],[4,1],[4,5],[3,6],[1,6],[0,5],[0,1],[1,0]];
@@ -3048,7 +3048,7 @@ const DOSCH={128:'Ç',129:'ü',130:'é',131:'â',132:'ä',133:'à',135:'ç',136:
 const dosChar=b=>b<128?String.fromCharCode(b):(DOSCH[b]||'?');
 function importPla(buf){
  const by=new Uint8Array(buf),dv=new DataView(buf),u16=o=>dv.getUint16(o,true),u32=o=>dv.getUint32(o,true);
- if(by.length<16||String.fromCharCode(by[0],by[1],by[2],by[3])!=='pwbc')throw new Error('No es un archivo .PLA de Smartwork');
+ if(by.length<16||String.fromCharCode(by[0],by[1],by[2],by[3])!=='pwbc')throw new Error('No es un archivo válido');
  const w=u16(10),h=u16(12),nl=u16(14),gl=Math.ceil(w*h/2),grids=[];let p=16;
  for(let k=0;k<Math.min(nl,2);k++){
  const g=[];
@@ -3109,8 +3109,8 @@ function importPla(buf){
  const a=pt(pr[0]),b=pt(pr[1]);fine.push([a[0],a[1],b[0],b[1]]);
  });
  }
- // CORRECCIÓN 2: Pistas gruesas (v===15, estilo baldosas cuadradas de SmartWork).
- // En SmartWork las pistas gruesas son bloques cuadrados que se unen SOLO ortogonalmente (N, S, E, O),
+ // CORRECCIÓN 2: Pistas gruesas (v===15, estilo baldosas cuadradas).
+ // En algunos programas antiguos, las pistas gruesas son bloques cuadrados que se unen SOLO ortogonalmente (N, S, E, O),
  // NUNCA en diagonal al rozarse sus esquinas. Además usan remate redondeado ('round'), igual que el resto de las pistas importadas.
  else if(v===15){
  let any=false;
