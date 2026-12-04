@@ -2308,7 +2308,7 @@ $('anti').onchange=()=>{antiMsg();draw()};
 $('tx').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'||e.key==='Escape')e.target.blur()};
 $('tm').onchange=$('ts').onchange=$('txw').onchange=draw;
 
-const HELP=`<h2>PCB_LEO_V61 · Editor de Circuitos Impresos</h2><p><b>Abrir Gerber</b>: con el botón <b>Abrir</b> elegí a la vez los archivos de una placa (o un .zip): cobre (.gbl/.gtl o "B_Cu/F_Cu"), contorno, serigrafía superior y taladros .drl. Cada taladro pasa a ser una isla pasante con ese agujero; el resto de los flashes, islas SMD; los trazos, pistas; las zonas de cobre rellenas se aproximan con pistas finas y los pads ovalados/rectangulares con pistas gruesas. Un contorno rectangular ajusta el Margen. Al terminar, un informe indica qué se aproximó. Es exacto con los Gerber que exporta esta misma app.</p><p><b>Exportar a KiCad</b>: el botón <b>KiCad</b> (junto a Gerber) genera <code>placa.kicad_pcb</code>. Los pads con nombre "REF PIN" se agrupan en un componente REF; las redes se deducen de pistas y pads (los pasantes unen ambas caras); la antipista pasa a ser una zona de exclusión (keepout) de cobre, no un recorte. La separación (Sep.) se define en KiCad en Reglas de diseño.</p>
+const HELP=`<h2>JPLA-V1 · Editor de Circuitos Impresos</h2><p><b>Abrir Gerber</b>: con el botón <b>Abrir</b> elegí a la vez los archivos de una placa (o un .zip): cobre (.gbl/.gtl o "B_Cu/F_Cu"), contorno, serigrafía superior y taladros .drl. Cada taladro pasa a ser una isla pasante con ese agujero; el resto de los flashes, islas SMD; los trazos, pistas; las zonas de cobre rellenas se aproximan con pistas finas y los pads ovalados/rectangulares con pistas gruesas. Un contorno rectangular ajusta el Margen. Al terminar, un informe indica qué se aproximó. Es exacto con los Gerber que exporta esta misma app.</p><p><b>Exportar a KiCad</b>: el botón <b>KiCad</b> (junto a Gerber) genera <code>placa.kicad_pcb</code>. Los pads con nombre "REF PIN" se agrupan en un componente REF; las redes se deducen de pistas y pads (los pasantes unen ambas caras); la antipista pasa a ser una zona de exclusión (keepout) de cobre, no un recorte. La separación (Sep.) se define en KiCad en Reglas de diseño.</p>
 <p>Editor web autónomo de placas de circuito impreso (PCB) con grilla métrica en milímetros, tres capas de trabajo, control automático de separación y exportación a SVG / impresión directa 1:1.</p>
 
 <h3>1. Capas de trabajo</h3>
@@ -3690,7 +3690,7 @@ function generateGerberBundle(){
   if(!ops.length) return null;
 
   const lines = [
-   `G04 Generado por PCB_LEO_V61 - ${layerTitle}*`,
+   `G04 Generado por JPLA_V1 - ${layerTitle}*`,
    '%FSLAX44Y44*%',
    '%MOMM*%',
    '%LPD*%'
@@ -3712,7 +3712,7 @@ function generateGerberBundle(){
  const ox0 = gCoord(-margin), oy0 = gCoord(-margin);
  const ox1 = gCoord(maxX - minX + margin), oy1 = gCoord(maxY - minY + margin);
  const gko = [
-  'G04 Generado por PCB_LEO_V61 - Contorno de Placa (Board Outline)*',
+  'G04 Generado por JPLA_V1 - Contorno de Placa (Board Outline)*',
   '%FSLAX44Y44*%',
   '%MOMM*%',
   '%LPD*%',
@@ -3739,7 +3739,7 @@ function generateGerberBundle(){
  });
 
  const drlLines = [
-  '; Generado por PCB_LEO_V61 - Perforaciones Excellon',
+  '; Generado por JPLA_V1 - Perforaciones Excellon',
   'M48',
   'METRIC,TZ'
  ];
@@ -3816,7 +3816,7 @@ function generateGerberBundle(){
   if(!ops.length) return null;
 
   const lines = [
-   `G04 Generado por PCB_LEO_V61 - ${layerTitle}*`,
+   `G04 Generado por JPLA_V1 - ${layerTitle}*`,
    '%FSLAX44Y44*%',
    '%MOMM*%',
    '%LPD*%'
@@ -3848,7 +3848,7 @@ function generateGerberBundle(){
  if(tools.size) files.push({ name: nb+'-PTH.drl', content: drl });
 
  const readme = [
-  'Paquete Gerber RS-274X + Excellon generado por PCB_LEO_V61',
+  'Paquete Gerber RS-274X + Excellon generado por JPLA_V1',
   '==========================================================',
   `Dimensiones con margen de ${margin.toFixed(1)} mm: ${wBoard} mm x ${hBoard} mm`,
   'Unidades: Milímetros (METRIC / %MOMM*%)',
@@ -3891,7 +3891,7 @@ function generateNetlist(){
  groups.forEach(ps=>{ if(ps.length>1)nets.push(ps.slice().sort((a,b)=>nat(lbl(a),lbl(b)))); else alone.push(ps[0]); });
  nets.sort((a,b)=>nat(lbl(a[0]),lbl(b[0])));
  const L=[];
- L.push('LISTA DE CONEXIONES - PCB_LEO V61');
+ L.push('LISTA DE CONEXIONES - JPLA_V1');
  L.push('Redes deducidas del cobre de ambas caras (los pads pasantes unen Cobre [B] y Comp. [T]).');
  L.push('Pads: '+S.pads.length+' · Redes con 2 o más pines: '+nets.length+' · Pads sin conexión: '+alone.length);
  L.push('');L.push('=== POR RED ===');
@@ -4260,7 +4260,7 @@ async function gbrUnzip(ab){
  return out;
 }
 
-// ===== Importar KiCad (.kicad_pcb de 2 capas) (V61) =====
+// ===== Importar KiCad (.kicad_pcb de 2 capas) (V1) =====
 function kcParse(t){
  const st=[[]],n=t.length;let i=0;
  while(i<n){
