@@ -47,7 +47,7 @@ JPLA is available with no feature restrictions, but it is **not released as free
 | Personal | at least **1 cafecito** |
 | Commercial | **10 cafecitos** |
 
-**[☕ Buy me a cafecito](https://cafecito.app/alecelular)**
+**[☕ Buy me a cafecito](https://cafecito.app/rsp148)**
 
 ## Author
 
