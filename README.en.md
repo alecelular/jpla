@@ -1,0 +1,59 @@
+# JPLA v1 · PCB editor
+
+*[Versión en español](README.md)*
+
+A printed circuit board (PCB) editor in **a single HTML file**. Nothing to install, no server needed, and it works offline in a modern browser, including phones and tablets. **The user interface and built-in help are in Spanish.**
+
+![JPLA v1](docs/captura.png)
+
+## Real example: from screen to board
+
+| Design | Assembled board |
+|---|---|
+| ![Copper layer in the editor](ejemplos/pqe41d/cobre-editor.png) | ![Assembled board](ejemplos/pqe41d/4-con-esp32.jpg) |
+
+**[See the PQE41D example](ejemplos/pqe41d/README.md)** (in Spanish): `.jpla` file, connections and assembly photos.
+
+## Getting started
+
+1. Download [`jpla-v1.html`](jpla-v1.html) (**Download raw file** button on GitHub).
+2. Open it in your browser.
+3. Press **F1** for help.
+
+## Features
+
+- Bottom copper, top copper and silkscreen layers, with metric and imperial grids.
+- Through-hole and SMD pads, DIP packages, 45° or free-angle tracks and copper text.
+- Module and component library (Arduino, ESP8266/ESP32, Z80, terminal blocks, relays and more), extendable with your own.
+- Track auto-routing (**R** key) and clearance trimming.
+- **Anti-track**: a stroke that removes copper wherever it passes.
+- Exports **Gerber RS-274X + Excellon**, **SVG**, 1:1 printing, **KiCad** and a connection list.
+- Opens Gerber + drill files, two-layer `.kicad_pcb` and, experimentally, old DOS designs (`.PLA` / `.PCB`).
+
+## Your data
+
+The current design is kept in the browser's local storage, which can be cleared. **Use the "Guardar" (Save) button** to keep your boards as `.jpla` files.
+
+## Before manufacturing
+
+Always check the Gerber files in an independent viewer and compare a 1:1 printout with your parts. The program comes with no warranty.
+
+## Support the project ☕
+
+JPLA is available with no feature restrictions, but it is **not released as free/open-source software**. If you find it useful, a contribution is requested:
+
+| Use | Contribution |
+|---|---|
+| Personal | at least **1 cafecito** |
+| Commercial | **10 cafecitos** |
+
+**[☕ Buy me a cafecito](https://cafecito.app/rsp148)**
+
+## Author
+
+**Alejandro F. Fernández (alecelular)**, from Buenos Aires, Argentina.
+Contact: [nanoosciloscopio@gmail.com](mailto:nanoosciloscopio@gmail.com)
+
+## License
+
+Copyright © 2026 Alejandro F. Fernández. See [LICENSE](LICENSE) (in Spanish).
