@@ -47,7 +47,7 @@ JPLA está disponible sin restricciones de funciones, pero **no se publica como 
 | Particular | como mínimo **1 cafecito** |
 | Comercial | **10 cafecitos** |
 
-**[☕ Invitar un cafecito](https://cafecito.app/alecelular)**
+**[☕ Invitar un cafecito](https://cafecito.app/rsp148)**
 
 ## Autor
 
