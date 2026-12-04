@@ -1,0 +1,522 @@
+LISTA DE CONEXIONES · pqe41d
+Generada por JPLA v1 · 4/12/2026
+Resumen: 50 red(es) con 2 o más pines · 6 isla(s) sin unión a otra · 159 islas totales
+========================================================================
+
+1. REDES CONECTADAS (qué pines están unidos entre sí)
+------------------------------------------------------------------------
+Red 1  [8 pines · Cobre [B]]
+   · CON2 4+5V (65.72; 42.23)
+   · CI1 5V (75.56; 39.69)
+   · CON3 4+5V (63.18; 44.77)
+   · pu1 a (76.83; 48.58)
+   · INT 3 (58.74; 47.31)
+   · [sin nombre #83] (58.74; 42.23)
+   · D1 R (53.02; 24.45)
+   · rele1 + (53.34; 16.83)
+
+Red 2  [11 pines · Cobre [B] + Comp. [T]]
+   · OPT3 3 (77.15; 35.88)
+   · OPT2 3 (77.15; 30.80)
+   · OPT1 3 (77.15; 25.72)
+   · CI1 MASA (73.03; 39.69)
+   · LED10 - (82.23; 21.91)
+   · CON3 6-MASA (73.34; 44.77)
+   · [sin nombre #54] (84.77; 40.64)
+   · OPT4 3 (76.52; 43.50)
+   · [sin nombre #63] (78.11; 40.64)
+   · ENT - (89.22; 47.31)
+   · PUL1 C (74.30; 34.92)
+
+Red 3  [9 pines · Cobre [B]]
+   · CON2 1+3V (73.34; 42.23)
+   · CI1 3V (70.48; 39.69)
+   · LED9 NR (74.61; 21.91)
+   · R4 B (73.34; 20.32)
+   · CON3 1+3V (70.80; 44.77)
+   · OPT6 1 (68.26; 13.02)
+   · OPT5 1 (68.26; 5.40)
+   · R2 A (72.39; 31.75)
+   · R1 A (72.39; 34.29)
+
+Red 4  [9 pines · Cobre [B]]
+   · LED6 R (61.91; 21.91)
+   · T1 E (53.02; 32.70)
+   · CHICHARRA -- (63.50; 30.48)
+   · CHICHARRA - (61.59; 37.47)
+   · PUL1 A (66.67; 34.92)
+   · C1 - (53.02; 37.47)
+   · CON1 MASA1 (52.95; 44.73)
+   · CON1 MASA2 (55.45; 44.73)
+   · CON2 6-MASA (60.64; 42.23)
+
+Red 5  [6 pines · Cobre [B] + Comp. [T]]
+   · CON2 2-SDA (70.80; 42.23)
+   · CI1 GPIO10 (62.87; 24.45)
+   · CON3 2-SDA (68.26; 44.77)
+   · [sin nombre #121] (70.80; 28.57)
+   · R1 B (70.17; 34.29)
+   · [sin nombre #138] (62.87; 28.26)
+
+Red 6  [6 pines · Cobre [B]]
+   · pu1 b (79.38; 48.58)
+   · R12 B (82.73; 39.59)
+   · R13 A (82.73; 34.51)
+   · R14 B (82.73; 29.43)
+   · LED4 NR (80.19; 42.13)
+   · ENT + (89.22; 28.26)
+
+Red 7  [4 pines · Cobre [B]]
+   · CON2 3-SCL (68.26; 42.23)
+   · CI1 GPIO07 (70.48; 24.45)
+   · CON3 3-SCL (65.72; 44.77)
+   · R2 B (70.17; 31.75)
+
+Red 8  [4 pines · Cobre [B] + Comp. [T]]
+   · OPT3 4 (77.15; 38.42)
+   · CI1 GPIO04 (67.94; 39.69)
+   · [sin nombre #116] (74.61; 37.15)
+   · [sin nombre #117] (69.22; 37.15)
+
+Red 9  [4 pines · Cobre [B]]
+   · INT 2 (56.83; 47.31)
+   · INT 5 (56.83; 42.23)
+   · C1 + (55.24; 38.73)
+   · CON1 +CARGADOR (58.05; 44.73)
+
+Red 10  [3 pines · Cobre [B]]
+   · D1 NR (53.02; 21.91)
+   · T1 C (53.02; 28.89)
+   · rele1 - (65.09; 16.83)
+
+Red 11  [3 pines · Cobre [B]]
+   · CI1 GPIO20 (60.33; 24.45)
+   · R7 B (55.56; 24.45)
+   · R6 A (57.47; 26.99)
+
+Red 12  [3 pines · Cobre [B]]
+   · LED7 NR (64.45; 21.91)
+   · OPT5 3 (68.26; 10.48)
+   · OPT5 2 (68.26; 7.94)
+
+Red 13  [3 pines · Cobre [B]]
+   · LED8 NR (69.53; 21.91)
+   · OPT6 3 (68.26; 18.10)
+   · OPT6 2 (68.26; 15.56)
+
+Red 14  [3 pines · Cobre [B]]
+   · OPT6 4 (75.88; 18.10)
+   · TRIAC1 G (80.96; 18.41)
+   · R10 B (83.82; 18.41)
+
+Red 15  [3 pines · Cobre [B]]
+   · OPT5 4 (75.88; 10.48)
+   · TRIAC2 G (80.96; 10.16)
+   · R16 A (83.82; 11.11)
+
+Red 16  [3 pines · Cobre [B]]
+   · R17 A (78.42; 7.94)
+   · TRIAC2 A2 (80.96; 7.62)
+   · SAL2 B (89.22; 14.61)
+
+Red 17  [3 pines · Cobre [B]]
+   · TRIAC2 A1 (80.96; 5.08)
+   · R16 B (83.82; 5.08)
+   · SAL2 A (89.22; 10.79)
+
+Red 18  [3 pines · Cobre [B]]
+   · TRIAC1 A1 (80.96; 13.34)
+   · R10 A (83.82; 13.65)
+   · SAL3 A (89.22; 18.41)
+
+Red 19  [3 pines · Cobre [B]]
+   · TRIAC1 A2 (80.96; 15.88)
+   · R9 A (78.42; 15.56)
+   · SAL3 B (89.22; 22.23)
+
+Red 20  [2 pines · Cobre [B]]
+   · CON2 5-DATO (63.18; 42.23)
+   · CI1 GPIO03 (65.41; 39.69)
+
+Red 21  [2 pines · Cobre [B]]
+   · OPT2 4 (77.15; 33.34)
+   · CI1 GPIO06 (73.03; 24.45)
+
+Red 22  [2 pines · Cobre [B]]
+   · OPT1 4 (77.15; 28.26)
+   · CI1 GPIO05 (75.56; 24.45)
+
+Red 23  [2 pines · Cobre [B]]
+   · OPT3 1 (84.77; 38.42)
+   · LED3 R (82.73; 37.05)
+
+Red 24  [2 pines · Cobre [B]]
+   · OPT3 2 (84.77; 35.88)
+   · ENT E3 (89.22; 39.69)
+
+Red 25  [2 pines · Cobre [B]]
+   · OPT2 1 (84.77; 33.34)
+   · LED2 R (82.73; 31.97)
+
+Red 26  [2 pines · Cobre [B]]
+   · OPT2 2 (84.77; 30.80)
+   · ENT E2 (89.22; 35.88)
+
+Red 27  [2 pines · Cobre [B]]
+   · OPT1 1 (84.77; 28.26)
+   · LED1 R (82.73; 26.89)
+
+Red 28  [2 pines · Cobre [B]]
+   · OPT1 2 (84.77; 25.72)
+   · ENT E1 (89.22; 32.07)
+
+Red 29  [2 pines · Cobre [B]]
+   · CI1 GPIO00 (57.78; 39.69)
+   · R5 B (56.52; 36.83)
+
+Red 30  [2 pines · Cobre [B]]
+   · CI1 GPIO02 (62.87; 39.69)
+   · R8 A (63.82; 37.15)
+
+Red 31  [2 pines · Cobre [B]]
+   · CI1 GPIO21 (57.78; 24.45)
+   · CHICHARRA + (58.42; 30.48)
+
+Red 32  [2 pines · Cobre [B]]
+   · CI1 GPIO09 (65.41; 24.45)
+   · PUL1 B (66.67; 29.84)
+
+Red 33  [2 pines · Cobre [B]]
+   · CI1 GPIO08 (67.94; 24.45)
+   · R3 B (66.99; 26.99)
+
+Red 34  [2 pines · Cobre [B]]
+   · R3 A (74.30; 26.99)
+   · LED9 R (77.15; 21.91)
+
+Red 35  [2 pines · Cobre [B]]
+   · LED6 NR (59.37; 21.91)
+   · R7 A (55.56; 21.91)
+
+Red 36  [2 pines · Cobre [B]]
+   · LED7 R (66.99; 21.91)
+   · R5 A (56.52; 33.66)
+
+Red 37  [2 pines · Cobre [B]]
+   · LED8 R (72.07; 21.91)
+   · R8 B (66.36; 37.15)
+
+Red 38  [2 pines · Cobre [B]]
+   · R4 A (78.42; 20.32)
+   · LED10 + (79.69; 21.91)
+
+Red 39  [2 pines · Cobre [B]]
+   · R11 A (84.45; 48.58)
+   · OPT4 1 (84.14; 46.04)
+
+Red 40  [2 pines · Cobre [B]]
+   · R11 B (81.92; 48.58)
+   · LED4 R (82.73; 42.13)
+
+Red 41  [2 pines · Cobre [B]]
+   · OPT4 4 (76.52; 46.04)
+   · CI1 GPIO01 (60.33; 39.69)
+
+Red 42  [2 pines · Cobre [B]]
+   · OPT4 2 (84.14; 43.50)
+   · ENT E4 (89.22; 43.50)
+
+Red 43  [2 pines · Cobre [B]]
+   · R12 A (80.19; 39.59)
+   · LED3 NR (80.19; 37.05)
+
+Red 44  [2 pines · Cobre [B]]
+   · R13 B (80.19; 34.51)
+   · LED2 NR (80.19; 31.97)
+
+Red 45  [2 pines · Cobre [B]]
+   · LED1 NR (80.19; 26.89)
+   · R14 A (80.19; 29.43)
+
+Red 46  [2 pines · Cobre [B]]
+   · OPT6 6 (75.88; 13.02)
+   · R9 B (78.42; 13.02)
+
+Red 47  [2 pines · Cobre [B]]
+   · OPT5 6 (75.88; 5.40)
+   · R17 B (78.42; 5.40)
+
+Red 48 (B)  [2 pines · Cobre [B]]
+   · T1 B (54.93; 30.80)
+   · R6 B (54.93; 26.99)
+
+Red 49  [2 pines · Cobre [B]]
+   · SAL1 B (89.22; 6.99)
+   · rele1 NA (65.09; 5.40)
+
+Red 50  [2 pines · Cobre [B]]
+   · SAL1 A (89.22; 3.17)
+   · rele1 c (59.37; 18.10)
+
+2. CONEXIONES POR COMPONENTE
+------------------------------------------------------------------------
+C1:
+   -              -> Red 4
+   +              -> Red 9
+
+CHICHARRA:
+   +              -> Red 31
+   --             -> Red 4
+   -              -> Red 4
+
+CI1:
+   GPIO00         -> Red 29
+   GPIO02         -> Red 30
+   GPIO03         -> Red 20
+   GPIO04         -> Red 8
+   3V             -> Red 3
+   MASA           -> Red 2
+   5V             -> Red 1
+   GPIO21         -> Red 31
+   GPIO20         -> Red 11
+   GPIO10         -> Red 5
+   GPIO09         -> Red 32
+   GPIO08         -> Red 33
+   GPIO07         -> Red 7
+   GPIO06         -> Red 21
+   GPIO05         -> Red 22
+   GPIO01         -> Red 41
+
+CON1:
+   MASA1          -> Red 4
+   MASA2          -> Red 4
+   +CARGADOR      -> Red 9
+
+CON2:
+   5-DATO         -> Red 20
+   4+5V           -> Red 1
+   3-SCL          -> Red 7
+   2-SDA          -> Red 5
+   1+3V           -> Red 3
+   6-MASA         -> Red 4
+
+CON3:
+   4+5V           -> Red 1
+   3-SCL          -> Red 7
+   2-SDA          -> Red 5
+   1+3V           -> Red 3
+   6-MASA         -> Red 2
+
+D1:
+   NR             -> Red 10
+   R              -> Red 1
+
+ENT:
+   -              -> Red 2
+   E4             -> Red 42
+   E3             -> Red 24
+   E2             -> Red 26
+   E1             -> Red 28
+   +              -> Red 6
+
+INT:
+   3              -> Red 1
+   2              -> Red 9
+   1              -> sin conexión
+   5              -> Red 9
+   6              -> sin conexión
+
+LED1:
+   NR             -> Red 45
+   R              -> Red 27
+
+LED10:
+   +              -> Red 38
+   -              -> Red 2
+
+LED2:
+   NR             -> Red 44
+   R              -> Red 25
+
+LED3:
+   NR             -> Red 43
+   R              -> Red 23
+
+LED4:
+   R              -> Red 40
+   NR             -> Red 6
+
+LED6:
+   NR             -> Red 35
+   R              -> Red 4
+
+LED7:
+   NR             -> Red 12
+   R              -> Red 36
+
+LED8:
+   NR             -> Red 13
+   R              -> Red 37
+
+LED9:
+   NR             -> Red 3
+   R              -> Red 34
+
+OPT1:
+   4              -> Red 22
+   3              -> Red 2
+   1              -> Red 27
+   2              -> Red 28
+
+OPT2:
+   4              -> Red 21
+   3              -> Red 2
+   1              -> Red 25
+   2              -> Red 26
+
+OPT3:
+   4              -> Red 8
+   3              -> Red 2
+   1              -> Red 23
+   2              -> Red 24
+
+OPT4:
+   4              -> Red 41
+   1              -> Red 39
+   2              -> Red 42
+   3              -> Red 2
+
+OPT5:
+   3              -> Red 12
+   2              -> Red 12
+   1              -> Red 3
+   4              -> Red 15
+   5              -> sin conexión
+   6              -> Red 47
+
+OPT6:
+   3              -> Red 13
+   2              -> Red 13
+   1              -> Red 3
+   4              -> Red 14
+   5              -> sin conexión
+   6              -> Red 46
+
+PUL1:
+   B              -> Red 32
+   A              -> Red 4
+   C              -> Red 2
+   D              -> sin conexión
+
+R1:
+   A              -> Red 3
+   B              -> Red 5
+
+R10:
+   A              -> Red 18
+   B              -> Red 14
+
+R11:
+   A              -> Red 39
+   B              -> Red 40
+
+R12:
+   B              -> Red 6
+   A              -> Red 43
+
+R13:
+   B              -> Red 44
+   A              -> Red 6
+
+R14:
+   B              -> Red 6
+   A              -> Red 45
+
+R16:
+   B              -> Red 17
+   A              -> Red 15
+
+R17:
+   B              -> Red 47
+   A              -> Red 16
+
+R2:
+   B              -> Red 7
+   A              -> Red 3
+
+R3:
+   A              -> Red 34
+   B              -> Red 33
+
+R4:
+   B              -> Red 3
+   A              -> Red 38
+
+R5:
+   B              -> Red 29
+   A              -> Red 36
+
+R6:
+   B              -> Red 48
+   A              -> Red 11
+
+R7:
+   A              -> Red 35
+   B              -> Red 11
+
+R8:
+   A              -> Red 30
+   B              -> Red 37
+
+R9:
+   A              -> Red 19
+   B              -> Red 46
+
+SAL1:
+   B              -> Red 49
+   A              -> Red 50
+
+SAL2:
+   B              -> Red 16
+   A              -> Red 17
+
+SAL3:
+   B              -> Red 19
+   A              -> Red 18
+
+T1:
+   E              -> Red 4
+   C              -> Red 10
+   B              -> Red 48
+
+TRIAC1:
+   A1             -> Red 18
+   A2             -> Red 19
+   G              -> Red 14
+
+TRIAC2:
+   A1             -> Red 17
+   A2             -> Red 16
+   G              -> Red 15
+
+pu1:
+   b              -> Red 6
+   a              -> Red 1
+
+rele1:
+   NC             -> sin conexión
+   +              -> Red 1
+   c              -> Red 50
+   -              -> Red 10
+   NA             -> Red 49
+
+3. ISLAS SIN CONEXIÓN A OTRA ISLA
+------------------------------------------------------------------------
+   · INT 1 (54.93; 47.31)  [tiene pista suelta]
+   · INT 6 (54.93; 42.23)  [tiene pista suelta]
+   · OPT6 5 (75.88; 15.56)
+   · OPT5 5 (75.88; 7.94)
+   · PUL1 D (74.30; 29.84)  [tiene pista suelta]
+   · rele1 NC (53.66; 5.40)
+
+Nota: hay 5 tramo(s) de pista que no tocan ninguna isla.
