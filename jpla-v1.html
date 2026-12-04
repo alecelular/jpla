@@ -166,9 +166,9 @@ body.touch-compact #bar #lib-sel{
  <select id="lib-sel" title="Componente o módulo a insertar"></select>
  Nom. <input id="lib-pre" placeholder="CI1" style="width:54px" title="Nombre del chip/módulo: antepone un espacio al nombre de cada pin (ej. CI1 D0, CI1 5V), igual que DIP">
  <label title="Modo SMD: convierte los pads del componente en islas cuadradas sin agujero en la capa activa. Con la capa Cobre [B] las hileras quedan espejadas (soldado por abajo). Atajo: U. También alterna solo al completar un giro de 360° con R/G"><input type="checkbox" id="lib-smd"> SMD</label>
- <button id="blib-add" title="Incorpora el área marcada (S) o elegida (Z) a la biblioteca como un componente nuevo y descarga pcb_leo_lib.jlib">A biblio</button>
+ <button id="blib-add" title="Incorpora el área marcada (S) o elegida (Z) a la biblioteca como un componente nuevo y descarga JPLA_lib.jlib">A biblio</button>
  <button id="blib-del" title="Elimina el componente seleccionado de la biblioteca (solo componentes agregados, no los precargados)">Quitar de biblio</button>
- <button id="blib-ld" title="Carga un archivo externo de definiciones de biblioteca (.jlib, o .json antiguos; ej. pcb_leo_lib.jlib)">Cargar biblio</button>
+ <button id="blib-ld" title="Carga un archivo externo de definiciones de biblioteca (.jlib, o .json antiguos; ej. JPLA_lib.jlib)">Cargar biblio</button>
  <input type="file" id="lfi" accept=".jlib,.json" hidden>
  </div>
  <div class="g" id="tools-track">
@@ -246,7 +246,7 @@ function push(){invalidateNets();
  undoS.push(JSON.stringify(S));
  if(undoS.length>100)undoS.shift();
  redoS=[];
- setTimeout(()=>{try{localStorage.setItem('pcb_leo_board',JSON.stringify(S))}catch(e){}},0);
+ setTimeout(()=>{try{localStorage.setItem('JPLA_board',JSON.stringify(S))}catch(e){}},0);
 }
 
 function resize(){
@@ -1394,7 +1394,7 @@ function libToggleFlip(){
  draw();
 }
 
-const LIB_STORAGE_KEY = 'pcb_leo_lib_v1';
+const LIB_STORAGE_KEY = 'JPLA_lib_v1';
 
 function makeBoxNotchSilk(x0, y0, x1, y1, notchSide='top', notchSize=1.27){
  const s = [];
@@ -1902,8 +1902,8 @@ function removeCustomFromLibrary(){
   localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(customOnly));
  } catch(_){}
  renderLibSelect('z80');
- dl('pcb_leo_lib.jlib', JSON.stringify(COMP_LIB, null, 2), 'application/octet-stream');
- msg('"' + title + '" eliminado de la biblioteca y actualizado en "pcb_leo_lib.jlib"');
+ dl('JPLA_lib.jlib', JSON.stringify(COMP_LIB, null, 2), 'application/octet-stream');
+ msg('"' + title + '" eliminado de la biblioteca y actualizado en "JPLA_lib.jlib"');
  draw();
 }
 
@@ -1947,8 +1947,8 @@ function addSelectionToLibrary(){
  try { const c = {}; Object.keys(COMP_LIB).forEach(k => { if(!BUILTIN_LIB[k]) c[k] = COMP_LIB[k]; }); localStorage.setItem(LIB_STORAGE_KEY, JSON.stringify(c)); } catch(_){}
  renderLibSelect(key);
  setTool('lib');
- dl('pcb_leo_lib.jlib', JSON.stringify(COMP_LIB, null, 2), 'application/octet-stream');
- msg('"' + title + '" incorporado a la biblioteca y descargado en "pcb_leo_lib.jlib" · clic para colocarlo');
+ dl('JPLA_lib.jlib', JSON.stringify(COMP_LIB, null, 2), 'application/octet-stream');
+ msg('"' + title + '" incorporado a la biblioteca y descargado en "JPLA_lib.jlib" · clic para colocarlo');
  draw();
 }
 
@@ -2327,7 +2327,7 @@ const HELP=`<h2>JPLA-V1 · Editor de Circuitos Impresos</h2><p><b>Abrir Gerber</
  </ul>
 </li>
 <li><kbd>D</kbd> <b>DIP:</b> inserta encapsulados DIP de 4 a 40 pines (paso 2,54 mm entre pines de una misma fila y <code>Sep. filas</code> ajustable en pasos de 1,27 mm; ej. 7,62 mm o 15,24 mm para integrados anchos de 40 pines tipo Z80) con pin 1 cuadrado y numeración automática si se indica un nombre base (ej. <code>CI1</code>). Presionar <kbd>D</kbd> o <kbd>R</kbd> gira el encapsulado 90°.</li>
-<li><kbd>G</kbd> <b>Biblio (Biblioteca de componentes):</b> inserta módulos, componentes SMD y circuitos integrados predefinidos o personalizados (<b>Z80 DIP-40</b>, <b>Wemos D1 mini</b>, <b>ESP32-C3 SuperMini</b>, <b>LOLIN S2 mini</b>, <b>Arduino Nano</b>, <b>ATtiny85</b>, <b>ATmega328P</b>, <b>reguladores TO-220</b>, <b>TRIAC TO-220</b>, <b>optotriac MOC3021/3041</b>, <b>resistencias</b> (10,16 / 7,62 / 2,54 mm), <b>capacitores</b> cerámicos y electrolíticos, <b>LED 5 mm y 3 mm</b>, <b>diodo 1N4007</b>, <b>conectores Molex KK</b> (2, 3, 4 y 6 pines), <b>bornera a tornillo</b>, <b>pulsador táctil</b>, <b>cristal HC-49S</b>, <b>Isla / Pad SMD</b>, <b>SMD 0805 / 1206</b>, <b>ESP-12F</b> (paso 2 mm), <b>ESP-01</b>, <b>Arduino Pro Mini</b> (fila FTDI de 6 pines arriba, A4/A5 internos y GND/A6/A7 abajo, medido de la placa 18 × 33,3 mm), <b>AMS1117 SOT-223</b> y <b>miniswitch 2P1/2P2 de 6 patas</b>) con todos los pines nombrados (si indicás un nombre en <code>Nom.</code>, ej. <code>CI1</code>, se separa con espacio como <code>CI1 D0</code>, igual que en DIP) y el contorno con muesca en <b>Serigrafía</b> con pista de 0,1 mm. Los componentes SMD de la biblioteca se colocan como se ven desde arriba a través de la placa: en <b>Cobre [B]</b> (soldados por abajo) quedan espejados respecto de la hoja de datos, y en <b>Comp. [T]</b> quedan normales. Presionar <kbd>G</kbd> o <kbd>R</kbd> gira el componente 90°. En los componentes <b>de la lista fija</b> con patas pasantes, al completar los 360° (cuarto giro) se alterna entre <b>patas pasantes</b> y <b>pads SMD cuadrados</b>; <kbd>U</kbd> (o la casilla <b>SMD</b>) alterna ese modo directamente. En modo SMD los pads quedan cuadrados, sin agujero y en la capa activa, con las hileras espejadas en Cobre [B] (soldado por abajo) y normales en Comp. [T], igual que los SMD precargados. Así pueden montarse con pines o soldarse directamente el <b>ESP32-C3 SuperMini</b> y el <b>ESP-12F</b> (en el ESP-12F, los 6 pads inferiores solo existen en modo SMD). <kbd>F</kbd> espeja a mano las hileras. Los componentes <b>agregados a mano</b> con <b>A biblio</b> solo giran o se espejan: nunca cambian sus pads. Al elegir un componente de la lista siempre arranca en su forma predeterminada (sin giro, sin espejo, patas pasantes). Con <b>A biblio</b> incorporás un bloque marcado (<code>S</code> o <code>Z</code>) como componente nuevo y descargás <code>pcb_leo_lib.jlib</code>; con <b>Cargar biblio</b> cargás un archivo <code>.json</code> externo.</li>
+<li><kbd>G</kbd> <b>Biblio (Biblioteca de componentes):</b> inserta módulos, componentes SMD y circuitos integrados predefinidos o personalizados (<b>Z80 DIP-40</b>, <b>Wemos D1 mini</b>, <b>ESP32-C3 SuperMini</b>, <b>LOLIN S2 mini</b>, <b>Arduino Nano</b>, <b>ATtiny85</b>, <b>ATmega328P</b>, <b>reguladores TO-220</b>, <b>TRIAC TO-220</b>, <b>optotriac MOC3021/3041</b>, <b>resistencias</b> (10,16 / 7,62 / 2,54 mm), <b>capacitores</b> cerámicos y electrolíticos, <b>LED 5 mm y 3 mm</b>, <b>diodo 1N4007</b>, <b>conectores Molex KK</b> (2, 3, 4 y 6 pines), <b>bornera a tornillo</b>, <b>pulsador táctil</b>, <b>cristal HC-49S</b>, <b>Isla / Pad SMD</b>, <b>SMD 0805 / 1206</b>, <b>ESP-12F</b> (paso 2 mm), <b>ESP-01</b>, <b>Arduino Pro Mini</b> (fila FTDI de 6 pines arriba, A4/A5 internos y GND/A6/A7 abajo, medido de la placa 18 × 33,3 mm), <b>AMS1117 SOT-223</b> y <b>miniswitch 2P1/2P2 de 6 patas</b>) con todos los pines nombrados (si indicás un nombre en <code>Nom.</code>, ej. <code>CI1</code>, se separa con espacio como <code>CI1 D0</code>, igual que en DIP) y el contorno con muesca en <b>Serigrafía</b> con pista de 0,1 mm. Los componentes SMD de la biblioteca se colocan como se ven desde arriba a través de la placa: en <b>Cobre [B]</b> (soldados por abajo) quedan espejados respecto de la hoja de datos, y en <b>Comp. [T]</b> quedan normales. Presionar <kbd>G</kbd> o <kbd>R</kbd> gira el componente 90°. En los componentes <b>de la lista fija</b> con patas pasantes, al completar los 360° (cuarto giro) se alterna entre <b>patas pasantes</b> y <b>pads SMD cuadrados</b>; <kbd>U</kbd> (o la casilla <b>SMD</b>) alterna ese modo directamente. En modo SMD los pads quedan cuadrados, sin agujero y en la capa activa, con las hileras espejadas en Cobre [B] (soldado por abajo) y normales en Comp. [T], igual que los SMD precargados. Así pueden montarse con pines o soldarse directamente el <b>ESP32-C3 SuperMini</b> y el <b>ESP-12F</b> (en el ESP-12F, los 6 pads inferiores solo existen en modo SMD). <kbd>F</kbd> espeja a mano las hileras. Los componentes <b>agregados a mano</b> con <b>A biblio</b> solo giran o se espejan: nunca cambian sus pads. Al elegir un componente de la lista siempre arranca en su forma predeterminada (sin giro, sin espejo, patas pasantes). Con <b>A biblio</b> incorporás un bloque marcado (<code>S</code> o <code>Z</code>) como componente nuevo y descargás <code>JPLA_lib.jlib</code>; con <b>Cargar biblio</b> cargás un archivo <code>.json</code> externo.</li>
 <li><kbd>P</kbd> <b>Pista:</b> traza pistas haciendo clic en cada vértice (<kbd>Esc</kbd> o clic derecho finaliza el tramo). Incluye restricción opcional a <b>45°</b> y recorte automático de aislamiento alrededor de islas cercanas de otra red.</li>
 <li><kbd>W</kbd> <b>Antipista</b> (tilde <b>Antipista (W)</b> junto a las opciones de pista): se traza igual que una pista (clics, 45°, anchos <kbd>1</kbd>–<kbd>0</kbd>, <kbd>Marco</kbd>), pero se ve en un color alterado (naranja en Cobre, celeste en Comp.) con eje punteado y <b>jamás sale</b> en Gerber, SVG ni impresión. Donde pasa <b>no hay cobre</b>: recorta las islas (también entre dos islas cercanas), las pistas normales y los textos de esa capa que pisa, aunque sea solo de costado. Por omisión el vacío es exactamente del ancho de la antipista (control fino). Con el tilde <b>Rec. antipista</b> (junto a <code>Sep.</code>) el vacío pasa a ser ancho + 2×<code>Sep.</code>: la antipista deja además esa separación a cada lado, igual que el recorte de las pistas, pero la antipista se sigue viendo con su ancho dibujado: el recorte extra se nota solo en el cobre de alrededor (islas, pistas y textos), como si fuera una pista pasante que cambia su entorno. El tilde es de toda la placa y se aplica al exportar (se guarda con <kbd>Shift</kbd>+<kbd>P</kbd>). <kbd>A</kbd> sobre una antipista la ensancha 0,1 mm sin restricciones. Se copia, mueve, guarda y selecciona como cualquier pista. Solo en Cobre [B] y Comp. [T]. En Gerber se exporta con polaridad clara (<code>%LPC*%</code>); en SVG/impresión se pinta fondo blanco sobre el cobre que pisa.</li>
 <li><b>Atajos rápidos de ancho de pista (valen en cualquier momento; con una pista en curso cierran el tramo y siguen con el nuevo ancho, y repetir la misma tecla la finaliza):</b> <kbd>1</kbd> 0,1 mm · <kbd>2</kbd> 0,2 mm · <kbd>3</kbd> 0,3 mm · <kbd>4</kbd> 0,4 mm · <kbd>5</kbd> 0,5 mm · <kbd>6</kbd> 0,8 mm · <kbd>7</kbd> 1,0 mm · <kbd>8</kbd> 1,3 mm · <kbd>9</kbd> 1,5 mm · <kbd>0</kbd> 2,0 mm.</li>
@@ -2339,7 +2339,7 @@ const HELP=`<h2>JPLA-V1 · Editor de Circuitos Impresos</h2><p><b>Abrir Gerber</
 <li><kbd>N</kbd> <b>Nombre de isla:</b> asigna nombres únicos a las islas (solo visibles en pantalla como referencia; nunca se imprimen ni exportan al cobre).</li>
 <li><b>Suprimir</b> (botón en barra o tecla <kbd>Supr</kbd>): elimina la isla, pista o texto bajo el cursor.</li>
 <li><b>Abrir un archivo de KiCad:</b> el botón <b>Abrir</b> (o <kbd>Ctrl</kbd>+<kbd>O</kbd>) también lee un <code>.kicad_pcb</code> de dos capas: pads (nombrados "REF PIN" con la referencia del componente y el número de pin), pistas de cobre, vías (como islas), serigrafía, textos y el contorno (se traduce al Margen). Los pads ovalados o rectangulares se arman como isla + pista gruesa. No se importan rellenos de cobre ni capas internas. Los archivos que exportó esta misma app recuperan además sus antipistas. Después se coloca como cualquier bloque (movelo y clic).</li>
-<li><b>Preferencias dentro de la placa:</b> al guardar una placa (.jpla) se graban también los valores que tenías en ese momento (diámetro de isla y agujero, ancho de pista, separación, cuadrícula, margen, etc.). Al abrirla con la hoja vacía y colocarla, esos valores pasan a ser los activos, así retomás con los últimos que usaste. El archivo <code>pcb_leo_prefs.json</code> (Shift+P) sigue valiendo para arrancar de cero. Si abrís un bloque sobre una hoja que ya tiene cosas, los valores no se tocan; los bloques guardados con "área" no llevan preferencias.</li>
+<li><b>Preferencias dentro de la placa:</b> al guardar una placa (.jpla) se graban también los valores que tenías en ese momento (diámetro de isla y agujero, ancho de pista, separación, cuadrícula, margen, etc.). Al abrirla con la hoja vacía y colocarla, esos valores pasan a ser los activos, así retomás con los últimos que usaste. El archivo <code>JPLA_prefs.json</code> (Shift+P) sigue valiendo para arrancar de cero. Si abrís un bloque sobre una hoja que ya tiene cosas, los valores no se tocan; los bloques guardados con "área" no llevan preferencias.</li>
 <li><b>Nombre base:</b> al abrir una placa (con la hoja vacía) o al guardarla, su nombre se usa como base para Guardar, Gerber, KiCad, SVG y Conexiones (por ejemplo <code>pqe41.kicad_pcb</code>, <code>pqe41_gerber.zip</code>). <kbd>Ctrl</kbd>+<kbd>S</kbd> guarda (aparece el nombre; Enter confirma) y <kbd>Ctrl</kbd>+<kbd>O</kbd> abre.</li>
 <li><b>Conexiones:</b> el botón <b>Conexiones</b> (junto a KiCad) guarda <code>placa_conexiones.txt</code> con las redes deducidas del cobre: qué pines están unidos entre sí, ordenados por red y por componente (<code>REF PIN → Red n</code>), y los pads sin conexión. Sirve para dibujar el esquemático a partir de la placa o comprobar que coinciden.</li>
 <li><b>Cursor del mouse:</b> al usar el teclado el puntero del mouse se oculta sobre la hoja (queda el cursor de la app); reaparece apenas movés o hacés clic con el mouse.</li>
@@ -2362,8 +2362,8 @@ const HELP=`<h2>JPLA-V1 · Editor de Circuitos Impresos</h2><p><b>Abrir Gerber</
 <li><b>SVG / Gerber / Imprimir 1:1:</b> genera archivos vectoriales limpios en milímetros exactos, exporta el paquete industrial estándar <b>Gerber RS-274X + Excellon (.drl)</b> (cobre inferior/superior, máscara antisoldante inferior/superior, serigrafía, contorno y taladros) listo para fabricantes de PCB, o imprime directamente a escala real 1:1. El campo <b>Margen</b> (0 a 10 mm, por omisión 2 mm) define el borde libre alrededor de la placa en <b>Gerber, SVG e Imprimir 1:1</b>.</li>
 <li><b>Preferencias ocultas:</b>
  <ul>
- <li><kbd>Shift</kbd> + <kbd>P</kbd> (o doble clic sobre el texto <code>Capa:</code> en la barra): guarda tus valores actuales (diámetro de isla, agujero, pines DIP, ancho de pista, separación, grilla, escala/trazo de texto y opciones) tanto en el navegador como descargando el archivo <code>pcb_leo_prefs.jpref</code> en tu carpeta local.</li>
- <li><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>: permite cargar manualmente un archivo <code>pcb_leo_prefs.jpref</code> (o un <code>.json</code> anterior) guardado previamente. Si no hay preferencias guardadas, el programa inicia con sus valores por omisión (grilla en 1,27 mm).</li>
+ <li><kbd>Shift</kbd> + <kbd>P</kbd> (o doble clic sobre el texto <code>Capa:</code> en la barra): guarda tus valores actuales (diámetro de isla, agujero, pines DIP, ancho de pista, separación, grilla, escala/trazo de texto y opciones) tanto en el navegador como descargando el archivo <code>JPLA_prefs.jpref</code> en tu carpeta local.</li>
+ <li><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>: permite cargar manualmente un archivo <code>JPLA_prefs.jpref</code> (o un <code>.json</code> anterior) guardado previamente. Si no hay preferencias guardadas, el programa inicia con sus valores por omisión (grilla en 1,27 mm).</li>
  </ul>
 </li>
 <li><kbd>Q</kbd> <b>Inspeccionar elemento:</b> además de mostrarse permanentemente en el panel central de la barra inferior al pasar el cursor, presionar <kbd>Q</kbd> muestra las propiedades detalladas (tipo, nombre, dimensiones, capa y coordenadas) en el mensaje principal de estado.</li>
@@ -3072,8 +3072,8 @@ function resizePadHoleAtCursor(delta){
 }
 
 
-// ===== Preferencias de usuario (pcb_leo_prefs.jpref + localStorage) =====
-const PREFS_KEY = 'pcb_leo_prefs_v1';
+// ===== Preferencias de usuario (JPLA_prefs.jpref + localStorage) =====
+const PREFS_KEY = 'JPLA_prefs_v1';
 const DEFAULT_PREFS = {
  pd: '1.8',
  ph: '0.8',
@@ -3142,8 +3142,8 @@ function applyPrefs(p){
 function savePrefs(){
  const prefs = getCurrentPrefs();
  try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch(e){}
- dl('pcb_leo_prefs.jpref', JSON.stringify(prefs, null, 2), 'application/octet-stream');
- msg('Preferencias guardadas en el navegador y descargadas como "pcb_leo_prefs.jpref" (Ctrl+Shift+P para cargar archivo)');
+ dl('JPLA_prefs.jpref', JSON.stringify(prefs, null, 2), 'application/octet-stream');
+ msg('Preferencias guardadas en el navegador y descargadas como "JPLA_prefs.jpref" (Ctrl+Shift+P para cargar archivo)');
 }
 
 function loadPrefsFromStorage(){
@@ -3295,7 +3295,7 @@ addEventListener('keydown',e=>{
     if(undoS.length>100)undoS.shift();
     redoS=[];
     invalidateNets();
-    setTimeout(()=>{try{localStorage.setItem('pcb_leo_board',JSON.stringify(S))}catch(err){}},0);
+    setTimeout(()=>{try{localStorage.setItem('JPLA_board',JSON.stringify(S))}catch(err){}},0);
     draw();
    }
   } else {
@@ -3966,7 +3966,7 @@ function generateKicad(){
  const netTok=n=>n?`(net ${n} ${q(netName[n])})`:`(net 0 "")`;
 
  const out=[];
- out.push('(kicad_pcb (version 20240108) (generator "pcb_leo") (generator_version "58")');
+ out.push('(kicad_pcb (version 20240108) (generator "JPLA") (generator_version "58")');
  out.push(' (general (thickness 1.6) (legacy_teardrops no))');
  out.push(' (paper "A4")');
  out.push(` (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (32 "B.Adhes" user "B.Adhesive") (33 "F.Adhes" user "F.Adhesive") (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (40 "Dwgs.User" user "User.Drawings") (41 "Cmts.User" user "User.Comments") (44 "Edge.Cuts" user) (45 "Margin" user) (46 "B.CrtYd" user "B.Courtyard") (47 "F.CrtYd" user "F.Courtyard") (48 "B.Fab" user) (49 "F.Fab" user))`);
@@ -3981,7 +3981,7 @@ function generateKicad(){
   const cx=g.pads.reduce((a,b)=>a+b.p.x,0)/g.pads.length,cy=g.pads.reduce((a,b)=>a+b.p.y,0)/g.pads.length;
   const anyThru=g.pads.some(b=>b.thru);
   const refTxt=g.ref||(g.pads[0].pin||'P');
-  out.push(` (footprint ${q('PCB_LEO:'+(g.ref||'Isla'))} (layer "F.Cu") (uuid ${q(uid())}) (at ${f(cx)} ${f(cy)})`);
+  out.push(` (footprint ${q('JPLA:'+(g.ref||'Isla'))} (layer "F.Cu") (uuid ${q(uid())}) (at ${f(cx)} ${f(cy)})`);
   out.push(`  (property "Reference" ${q(g.ref||'')} (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid ${q(uid())}) (effects (font (size 1 1) (thickness 0.15))))`);
   out.push(`  (property "Value" "" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid ${q(uid())}) (effects (font (size 1 1) (thickness 0.15))))`);
   out.push(`  (attr ${anyThru?'through_hole':'smd'} exclude_from_pos_files exclude_from_bom)`);
@@ -4518,7 +4518,7 @@ function initTouchKeyboard(){
  const kbd = $('vkbd');
  if(!btn || !kbd) return;
 
- const VK_STATE_KEY = 'pcb_leo_vkbd_v1';
+ const VK_STATE_KEY = 'JPLA_vkbd_v1';
  let vkState = { mode: 'bottom', x: null, y: null, compact: false };
  try {
   const saved = JSON.parse(localStorage.getItem(VK_STATE_KEY));
