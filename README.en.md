@@ -28,18 +28,16 @@ The one in the screenshot above: **[MICRO17](ejemplos/micro17/README.md)** (in S
 
 ### As a Linux app (AppImage)
 
-The AppImage still ships **v1**; for v2 use the HTML file.
-
 For 64-bit PCs (x86_64). **Google Chrome must be installed.** Tested on Ubuntu 20.04.
 
-1. Download **[JPLA-v1-x86_64.AppImage](https://github.com/alecelular/jpla/releases/download/v1.0.3/JPLA-v1-x86_64.AppImage)** (also listed under [Releases](https://github.com/alecelular/jpla/releases/tag/v1.0.3)).
+1. Download **[JPLA-v2-x86_64.AppImage](https://github.com/alecelular/jpla/releases/download/v2.0/JPLA-v2-x86_64.AppImage)** (also listed under [Releases](https://github.com/alecelular/jpla/releases/tag/v2.0)).
 2. Make it executable: right click → **Properties** → **Permissions** → allow executing as a program. Or in a terminal:
 
    ```bash
-   chmod +x JPLA-v1-x86_64.AppImage
+   chmod +x JPLA-v2-x86_64.AppImage
    ```
 
-3. Double-click it or run `./JPLA-v1-x86_64.AppImage`.
+3. Double-click it or run `./JPLA-v2-x86_64.AppImage`.
 
 If it does not start on a newer distribution and the message mentions **FUSE**, install `libfuse2` (Ubuntu 22.04: `sudo apt install libfuse2`; 24.04: `sudo apt install libfuse2t64`).
 
