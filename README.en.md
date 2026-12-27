@@ -1,10 +1,10 @@
-# JPLA v1 · PCB editor
+# JPLA v2 · PCB editor
 
-*[Versión en español](README.md)*
+*[Versión en español](README.md)* · [Full help](HELP.en.md) · [Changelog (Spanish)](CAMBIOS.md)
 
-A printed circuit board (PCB) editor in **a single HTML file**. Nothing to install, no server needed, and it works offline in a modern browser, including phones and tablets. An **AppImage** for Linux is also available. **The user interface and built-in help are in Spanish.**
+A printed circuit board (PCB) editor in **a single HTML file**. Nothing to install, no server needed, and it works offline in a modern browser, including phones and tablets. An **AppImage** for Linux is also available. **The interface and built-in help are available in Spanish and English.**
 
-![JPLA v1](docs/captura.png)
+![JPLA v2](docs/captura.png)
 
 ## Real example: from screen to board
 
@@ -14,19 +14,25 @@ A printed circuit board (PCB) editor in **a single HTML file**. Nothing to insta
 
 **[See the PQE41D example](ejemplos/pqe41d/README.md)** (in Spanish): `.jpla` file, connections and assembly photos.
 
+## Another example: the Alarma Microbio board
+
+The one in the screenshot above: **[MICRO17](ejemplos/micro17/README.md)** (in Spanish), with `.jpla` file, Gerber and connections. The full project is at [AlarmaMicrobio](https://github.com/alecelular/AlarmaMicrobio).
+
 ## Getting started
 
 ### In the browser (any system)
 
-1. Download [`jpla-v1.html`](jpla-v1.html) (**Download raw file** button on GitHub).
+1. Download [`jpla-v2.html`](jpla-v2.html) (**Download raw file** button on GitHub).
 2. Open it in your browser.
 3. Press **F1** for help.
 
 ### As a Linux app (AppImage)
 
+The AppImage still ships **v1**; for v2 use the HTML file.
+
 For 64-bit PCs (x86_64). **Google Chrome must be installed.** Tested on Ubuntu 20.04.
 
-1. Download **[JPLA-v1-x86_64.AppImage](https://github.com/alecelular/jpla/releases/latest/download/JPLA-v1-x86_64.AppImage)** (also listed under [Releases](https://github.com/alecelular/jpla/releases/latest)).
+1. Download **[JPLA-v1-x86_64.AppImage](https://github.com/alecelular/jpla/releases/download/v1.0.3/JPLA-v1-x86_64.AppImage)** (also listed under [Releases](https://github.com/alecelular/jpla/releases/tag/v1.0.3)).
 2. Make it executable: right click → **Properties** → **Permissions** → allow executing as a program. Or in a terminal:
 
    ```bash
@@ -39,6 +45,8 @@ If it does not start on a newer distribution and the message mentions **FUSE**, 
 
 ## Features
 
+- **Ground plane** and **DRC** (clearance check).
+- Spanish and English interface and help.
 - Bottom copper, top copper and silkscreen layers, with metric and imperial grids.
 - Through-hole and SMD pads, DIP packages, 45° or free-angle tracks and copper text.
 - Module and component library (Arduino, ESP8266/ESP32, Z80, terminal blocks, relays and more), extendable with your own.
@@ -49,7 +57,7 @@ If it does not start on a newer distribution and the message mentions **FUSE**, 
 
 ## Your data
 
-The current design is kept in the browser's local storage, which can be cleared. **Use the "Guardar" (Save) button** to keep your boards as `.jpla` files.
+The program always starts with an empty sheet. **Use the Save button** to keep your boards as `.jpla` files; the browser only remembers the loaded library and your preferences.
 
 ## Before manufacturing
 

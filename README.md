@@ -1,10 +1,10 @@
-# JPLA v1 · Editor de circuitos impresos
+# JPLA v2 · Editor de circuitos impresos
 
-*[English version](README.en.md)*
+*[English version](README.en.md)* · [Ayuda completa](AYUDA.md) · [Cambios](CAMBIOS.md)
 
 Editor de placas de circuito impreso (PCB) en **un solo archivo HTML**. No hace falta instalar nada, no necesita servidor y funciona sin conexión en un navegador moderno, también en celulares y tabletas. Para Linux hay además una **AppImage**.
 
-![JPLA v1](docs/captura.png)
+![JPLA v2](docs/captura.png)
 
 ## Ejemplo real: de la pantalla a la placa
 
@@ -14,19 +14,25 @@ Editor de placas de circuito impreso (PCB) en **un solo archivo HTML**. No hace 
 
 **[Ver el ejemplo PQE41D](ejemplos/pqe41d/README.md)**: archivo `.jpla`, conexiones y fotos del armado.
 
+## Otro ejemplo: la placa de la Alarma Microbio
+
+Es la de la captura de arriba: **[MICRO17](ejemplos/micro17/README.md)**, con archivo `.jpla`, Gerber y conexiones. El proyecto completo está en [AlarmaMicrobio](https://github.com/alecelular/AlarmaMicrobio).
+
 ## Cómo usarlo
 
 ### En el navegador (cualquier sistema)
 
-1. Descargá [`jpla-v1.html`](jpla-v1.html) (botón **Download raw file** en GitHub).
+1. Descargá [`jpla-v2.html`](jpla-v2.html) (botón **Download raw file** en GitHub).
 2. Abrilo con tu navegador.
 3. Presioná **F1** para ver la ayuda.
 
 ### Como aplicación en Linux (AppImage)
 
+La AppImage trae todavía la **v1**; para la v2 usá el archivo HTML.
+
 Para PC de 64 bits (x86_64). **Requiere tener Google Chrome instalado.** Probada en Ubuntu 20.04.
 
-1. Descargá **[JPLA-v1-x86_64.AppImage](https://github.com/alecelular/jpla/releases/latest/download/JPLA-v1-x86_64.AppImage)** (también está en [Releases](https://github.com/alecelular/jpla/releases/latest)).
+1. Descargá **[JPLA-v1-x86_64.AppImage](https://github.com/alecelular/jpla/releases/download/v1.0.3/JPLA-v1-x86_64.AppImage)** (también está en [Releases](https://github.com/alecelular/jpla/releases/tag/v1.0.3)).
 2. Dale permiso de ejecución: clic derecho → **Propiedades** → **Permisos** → permitir ejecutar como programa. O desde la terminal:
 
    ```bash
@@ -39,6 +45,8 @@ Si en una distribución más nueva no arranca y el mensaje menciona **FUSE**, in
 
 ## Características
 
+- **Plano de masa** y **DRC** (control de separaciones).
+- Interfaz y ayuda en español e inglés.
 - Capas de cobre inferior, cobre superior y serigrafía, con grilla en milímetros y pulgadas.
 - Islas pasantes y SMD, encapsulados DIP, pistas a 45° o libres y textos en cobre.
 - Biblioteca de módulos y componentes (Arduino, ESP8266/ESP32, Z80, borneras, relés y más), ampliable con los tuyos.
@@ -49,7 +57,7 @@ Si en una distribución más nueva no arranca y el mensaje menciona **FUSE**, in
 
 ## Tus datos
 
-El diseño se guarda en el almacenamiento local del navegador, que puede borrarse. **Usá el botón Guardar** para conservar tus placas en archivos `.jpla`.
+El programa arranca siempre con la hoja vacía. **Usá el botón Guardar** para conservar tus placas en archivos `.jpla`; el navegador solo recuerda la biblioteca cargada y las preferencias.
 
 ## Antes de fabricar
 

@@ -1,0 +1,25 @@
+{
+ "_nota": "Plantilla JPLA v1.7. Los campos que empiezan con _ se ignoran (sirven de comentario). Copiá este archivo, cambiá la clave y los datos, y cargalo con 'Cargar biblio'.",
+ "ejemplo_3_pines": {
+  "_nota": "(0,0) = punto que queda en el cursor al colocar. x crece a la derecha, y hacia abajo (y negativo = arriba). Medidas en mm con punto decimal. d = diámetro de isla (o ANCHO), d2 = ALTO opcional (isla ovalada; con sq = true, rectangular), h = agujero (0 = SMD). En el modo SMD de un componente fijo se usan ds / ds2. El pin 1 suele ser cuadrado (sq).",
+  "title": "Ejemplo de 3 pines (2,54 mm · A/a cambia la pata central)",
+  "title_en": "3-pin example (2.54 mm · A/a switches the middle leg)",
+  "baseLabel": "En línea",
+  "baseLabel_en": "In line",
+  "pads": [
+   {"x": 0, "y": 0, "sq": true, "d": 1.8, "h": 0.8, "name": "1"},
+   {"x": 2.54, "y": 0, "sq": false, "d": 1.8, "h": 0.8, "name": "2"},
+   {"x": 5.08, "y": 0, "sq": false, "d": 1.8, "h": 0.8, "name": "3"}
+  ],
+  "tracks": [
+   {"x1": -1.4, "y1": -1.4, "x2": 6.48, "y2": -1.4, "w": 0.1, "l": "S", "cap": "round"},
+   {"x1": 6.48, "y1": -1.4, "x2": 6.48, "y2": 1.4, "w": 0.1, "l": "S", "cap": "round"},
+   {"x1": 6.48, "y1": 1.4, "x2": -1.4, "y2": 1.4, "w": 0.1, "l": "S", "cap": "round"},
+   {"x1": -1.4, "y1": 1.4, "x2": -1.4, "y2": -1.4, "w": 0.1, "l": "S", "cap": "round"}
+  ],
+  "variants": [
+   {"_nota": "Una variante solo dice lo que cambia. En 'pads' la clave es el nombre del pad o su posición desde 1.", "label": "Pata central subida 1,27 mm", "label_en": "Middle leg raised 1.27 mm", "pads": {"2": {"y": -1.27}}},
+   {"label": "Nombres invertidos 3 2 1", "label_en": "Reversed names 3 2 1", "names": ["3", "2", "1"]}
+  ]
+ }
+}
