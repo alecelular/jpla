@@ -28,7 +28,7 @@ The one in the screenshot above: **[MICRO17](ejemplos/micro17/README.md)** (in S
 
 ### As a Linux app (AppImage)
 
-For 64-bit PCs (x86_64). **Google Chrome must be installed.** Tested on Ubuntu 20.04.
+For 64-bit PCs (x86_64). **Uses Google Chrome, Chromium, Brave, Edge or Vivaldi; if none is found, it opens the default browser.** Tested on Ubuntu 20.04.
 
 1. Download **[JPLA-v2-x86_64.AppImage](https://github.com/alecelular/jpla/releases/download/v2.0/JPLA-v2-x86_64.AppImage)** (also listed under [Releases](https://github.com/alecelular/jpla/releases/tag/v2.0)).
 2. Make it executable: right click → **Properties** → **Permissions** → allow executing as a program. Or in a terminal:
